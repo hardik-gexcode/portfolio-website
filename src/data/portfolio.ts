@@ -1,0 +1,388 @@
+// ============================================================================
+// PORTFOLIO DATA — single source of truth.
+// Replace placeholder logo paths with real files in /public/images/logos/
+// Replace placeholder award photos in /public/images/wins/
+// ============================================================================
+
+export type CaseType = "HACKATHON" | "PAPER" | "AWARD" | "PERSONAL";
+
+export interface CaseFile {
+  id: string;            // ref number, e.g. "CF-01"
+  type: CaseType;
+  title: string;
+  codename?: string;     // project codename if distinct from title
+  org: string;            // hosting org / event
+  date: string;           // "2026" or "Mar 2026"
+  summary: string;
+  stack: string[];
+  result?: string;        // outcome line, e.g. "Top 8 of 533+ teams"
+  logo?: string;           // path to org/event logo — placeholder for now
+  link?: string;            // github / live link if any
+  featured?: boolean;
+}
+
+export const SITE = {
+  name: "Hardik Gupta",
+  role: "Builder of AI systems — from defence tech to fintech",
+  location: "Jaipur, India",
+  affiliation: "B.Tech CSE (AI & Data Science), JECRC Foundation",
+  email: "guptahardik014@gmail.com",
+  github: "https://github.com/hardik-gexcode",
+  linkedin: "https://linkedin.com/in/hardikagr",
+  twitter: "https://x.com/HardikGindia",
+  instagram: "https://instagram.com/uhh.hardikk",
+  resumeUrl: "/resume/Hardik_Gupta_Resume.pdf",
+  heroPhoto: "/images/hero-photo.jpg",
+};
+export const FEATURED: CaseFile[] = [
+  {
+    id: "CF-01",
+    type: "PERSONAL",
+    title: "MARGDARSHAK",
+    codename: "AI Career & Learning-Path Navigator",
+    org: "margdarshak.site",
+    date: "2026",
+    summary:
+      "AI-powered career and learning-path navigator that profiles a learner's skills, maps them to NSQF-aligned roles, and generates personalised upskilling journeys with mentors, quizzes, and hackathons.",
+    stack: ["Python", "Gemini API", "React.js", "AWS", "NSQF Alignment"],
+    result: "AWS 10,000 AIdeas Semi-Finalist · Recognized at SIH 2025, EvolveX NIT Jaipur (Top 6/280+ teams), IEEE Bangalore Ideathon (3rd Rank) · Applied to DSSGx Munich 2026 (LMU Munich)",
+    logo: "/images/logos/margdarshak.png",
+    link: "https://margdarshak.site",
+    featured: true,
+  },
+  {
+    id: "CF-02",
+    type: "PERSONAL",
+    title: "SUDARSHAN-NETRA",
+    codename: "Counter-UAS Sensor Fusion Concept",
+    org: "iDEX Open Challenge",
+    date: "2026",
+    summary:
+      "A software-only counter-UAS sensor fusion concept submitted as an individual innovator — covering detection architecture, fusion logic, and a full defence-grade submission package.",
+    stack: ["Sensor Fusion", "System Design", "Defence Tech"],
+    result: "Individual Innovator Submission",
+    logo: "/images/logos/idex.png",
+    featured: true,
+  },
+  {
+    id: "CF-03",
+    type: "HACKATHON",
+    title: "PRAYAS",
+    codename: "Agentic Life-Event Intelligence Platform",
+    org: "SBI Hackathon — Global Fintech Fest 2026",
+    date: "2026",
+    summary:
+      "Led a full-stack agentic platform that anticipates major life events and proactively surfaces the right financial products — built end-to-end from architecture to pitch deck.",
+    stack: ["Agentic AI", "Full-Stack", "FinTech"],
+    result: "Full Submission — Global Fintech Fest 2026",
+    logo: "/images/logos/sbi.png",
+    featured: true,
+  },
+  {
+    id: "CF-04",
+    type: "AWARD",
+    title: "AETHER-ACM",
+    codename: "Orbital Debris Avoidance System",
+    org: "National Space Hackathon 2026, IIT Delhi",
+    date: "2026",
+    summary:
+      "Full-stack orbital debris avoidance system with orbital propagation algorithms, real-time conjunction analysis, and an interactive 3D dashboard — presented before a live panel of ISRO scientists.",
+    stack: ["Python", "FastAPI", "Orbital Propagation", "Interactive Dashboard"],
+    result: "Presented before ISRO scientists, IIT Delhi",
+    logo: "/images/logos/isro.png",
+    link: "https://github.com/hardik-gexcode/aether-acm",
+    featured: true,
+  },
+];
+
+export const HACKATHONS: CaseFile[] = [
+  {
+    id: "HK-01",
+    type: "HACKATHON",
+    title: "PRAYAS",
+    org: "SBI Hackathon, Global Fintech Fest 2026",
+    date: "2026",
+    summary: "Agentic life-event intelligence platform for proactive financial product matching.",
+    stack: ["Agentic AI", "FinTech", "Full-Stack"],
+    logo: "/images/logos/sbi.png",
+  },
+  {
+    id: "HK-02",
+    type: "HACKATHON",
+    title: "SENTINEL IQ",
+    org: "PSB / Bank of Baroda Hackathon, IIT Gandhinagar",
+    date: "2026",
+    summary: "Federated behavioral GNN combined with a zero-knowledge identity trust framework, shipped as a React/TypeScript prototype.",
+    stack: ["GNN", "Federated Learning", "Zero-Knowledge", "React/TS"],
+    logo: "/images/logos/bob.png",
+  },
+  {
+    id: "HK-03",
+    type: "HACKATHON",
+    title: "SENTINEL-MX",
+    org: "PSB / Bank of India Hackathon, IIT Hyderabad",
+    date: "2026",
+    summary: "ML-based mule account detection system with a built-in explainability layer for investigator trust.",
+    stack: ["ML", "Explainable AI", "FinTech Security"],
+    logo: "/images/logos/boi.png",
+  },
+  {
+    id: "HK-04",
+    type: "HACKATHON",
+    title: "KAVACH++",
+    org: "FAR AWAY 2026 — Railways Theme",
+    date: "2026",
+    summary: "AI co-pilot for loco pilots, designed to augment India's existing KAVACH train collision-avoidance system.",
+    stack: ["AI Co-Pilot", "Railways", "Safety Systems"],
+    logo: "/images/logos/farway.png",
+  },
+  {
+    id: "HK-05",
+    type: "HACKATHON",
+    title: "ARCON",
+    org: "FAR AWAY 2026 — Agentic Systems Theme",
+    date: "2026",
+    summary: "Multi-agent autonomous coordination system for disaster response logistics.",
+    stack: ["Multi-Agent Systems", "Disaster Response"],
+    logo: "/images/logos/farway.png",
+  },
+  {
+    id: "HK-06",
+    type: "HACKATHON",
+    title: "REQUIX",
+    org: "Commudle × Google HackDays",
+    date: "2026",
+    summary: "Full-stack multi-modal BRD (Business Requirements Document) generation system. FastAPI backend, React + Three.js frontend, deployed on Vercel. Originally shipped as BRD Agent.",
+    stack: ["FastAPI", "React", "Three.js", "Multi-Modal AI"],
+    logo: "/images/logos/commudle.png",
+  },
+  {
+    id: "HK-07",
+    type: "HACKATHON",
+    title: "SYNAPSE",
+    org: "Microsoft Build AI Hackathon",
+    date: "2026",
+    summary: "AI meeting intelligence platform, built solo end-to-end.",
+    stack: ["AI", "Solo Build"],
+    logo: "/images/logos/microsoft.png",
+  },
+  {
+    id: "HK-08",
+    type: "HACKATHON",
+    title: "SOCMINT Suspect Profiling",
+    org: "CIDECODE 2026 — CID / PES University",
+    date: "Earlier",
+    summary: "Social-media intelligence (SOCMINT) based suspect profiling system for law enforcement use cases.",
+    stack: ["OSINT", "NLP", "Law Enforcement Tech"],
+    logo: "/images/logos/cidecode.png",
+  },
+  {
+    id: "HK-09",
+    type: "HACKATHON",
+    title: "FaceShield OS",
+    org: "NHAI Innovation Hackathon 7.0",
+    date: "Earlier",
+    summary: "Offline biometric authentication system designed for field/edge deployment conditions.",
+    stack: ["Biometrics", "Offline-First", "Edge Computing"],
+    logo: "/images/logos/nhai.png",
+  },
+  {
+    id: "HK-10",
+    type: "HACKATHON",
+    title: "Gridlock Traffic Demand Prediction",
+    org: "Gridlock Hackathon 2.0 — ML Challenge",
+    date: "Earlier",
+    summary: "Traffic demand prediction model using LightGBM with out-of-fold target encoding.",
+    stack: ["LightGBM", "ML", "OOF Target Encoding"],
+    result: "~99/100 estimated score",
+    logo: "/images/logos/gridlock.svg",
+  },
+  {
+    id: "HK-11",
+    type: "HACKATHON",
+    title: "DRISHTI",
+    org: "NHAI Innovation Hackathon",
+    date: "Earlier",
+    summary: "Automated retroreflectivity measurement system for national highways — a deployable React web app prototype built to replace manual road-safety measurement processes.",
+    stack: ["React.js", "FastAPI", "Computer Vision"],
+    logo: "/images/logos/nhai.png",
+  },
+  {
+    id: "HK-12",
+    type: "HACKATHON",
+    title: "AAROGYAM",
+    org: "Rajasthan Digifest, DoIT&C",
+    date: "Earlier",
+    summary: "Smart healthcare companion integrating ABHA-linked health records, symptom tracking, and AI-assisted risk flags for semi-urban India.",
+    stack: ["ABHA API", "AI Risk Flags"],
+    logo: "/images/logos/digifest.png",
+  },
+];
+
+export const PAPERS: CaseFile[] = [
+  {
+    id: "PP-01",
+    type: "PAPER",
+    title: "EdgePave",
+    org: "ICITEE 2026",
+    date: "2026",
+    summary: "IEEE conference paper on pavement distress detection using edge-deployed computer vision.",
+    stack: ["Computer Vision", "Edge AI", "IEEE"],
+    logo: "/images/logos/ieee.png",
+  },
+  {
+    id: "PP-02",
+    type: "PAPER",
+    title: "AdaptComm",
+    org: "ICCC 2026",
+    date: "2026",
+    summary: "IEEE conference paper on federated learning over Industrial IoT (IIoT) networks.",
+    stack: ["Federated Learning", "IIoT", "IEEE"],
+    logo: "/images/logos/ieee.png",
+  },
+  {
+    id: "PP-03",
+    type: "PAPER",
+    title: "Bharat Inflation Wallet",
+    org: "Vittarth 2.0 — IIT Finance Challenge",
+    date: "2026",
+    summary: "Research paper proposing an Education-CPI ETF product, with original data analysis and a formal navy/gold-styled report.",
+    stack: ["Financial Research", "Data Analysis"],
+    logo: "/images/logos/vittarth.svg",
+  },
+];
+
+export const AWARDS: CaseFile[] = [
+  {
+    id: "AW-01",
+    type: "AWARD",
+    title: "SHIELD 1.0",
+    org: "Ministry of Home Affairs",
+    date: "Earlier",
+    summary: "National cybersecurity & AI hackathon backed by the Ministry of Home Affairs.",
+    stack: [],
+    result: "Top 8 of 533+ teams",
+    logo: "/images/wins/mha.png",
+  },
+  {
+    id: "AW-02",
+    type: "AWARD",
+    title: "RAMP 1.0",
+    org: "MNIT Jaipur",
+    date: "Earlier",
+    summary: "National GTM strategy competition at MNIT Jaipur, with an on-the-spot internship offer extended by the Shyle founder.",
+    stack: [],
+    result: "National 3rd Place + Internship Offer",
+    logo: "/images/logos/mnit.png",
+  },
+  {
+    id: "AW-03",
+    type: "AWARD",
+    title: "IIT Delhi BECon Blueprint 6.0",
+    org: "IIT Delhi",
+    date: "Earlier",
+    summary: "Business strategy & entrepreneurship competition at IIT Delhi.",
+    stack: [],
+    result: "Top 8 nationally",
+    logo: "/images/logos/iitd.png",
+  },
+  {
+    id: "AW-04",
+    type: "AWARD",
+    title: "AWS 10,000 AIdeas",
+    org: "Amazon Web Services",
+    date: "Earlier",
+    summary: "MARGDARSHAK AI career platform selected among the top submissions nationally.",
+    stack: [],
+    result: "Semi-Finalist",
+    logo: "/images/wins/aws.png",
+  },
+  {
+    id: "AW-05",
+    type: "AWARD",
+    title: "ET Gen AI Hackathon 2026",
+    org: "The Economic Times",
+    date: "2026",
+    summary: "AI-native news product, built with team Infinite Loopers.",
+    stack: [],
+    result: "Semi-Finalist",
+    logo: "/images/wins/et.png",
+  },
+  {
+    id: "AW-06",
+    type: "AWARD",
+    title: "Thinkathon",
+    org: "IIT Jodhpur",
+    date: "Earlier",
+    summary: "National-level ideation and strategy competition at IIT Jodhpur.",
+    stack: [],
+    result: "Top 25 nationally",
+    logo: "/images/logos/iitj.png",
+  },
+  {
+    id: "AW-07",
+    type: "AWARD",
+    title: "EvolveX Projectathon",
+    org: "E-Cell, NIT Jaipur",
+    date: "Earlier",
+    summary: "MARGDARSHAK received a Ministry of Skill Development recommendation at this national projectathon.",
+    stack: [],
+    result: "6th of 280+ teams",
+    logo: "/images/logos/mnit.png",
+  },
+  {
+    id: "AW-08",
+    type: "AWARD",
+    title: "Clash of Coders 3.0",
+    org: "JECRC Foundation",
+    date: "Earlier",
+    summary: "C-based Ludo Dice Analyzer built using probability and combinatorics.",
+    stack: ["C"],
+    result: "6th of 450+ participants",
+    logo: "/images/logos/jecrc.png",
+  },
+  {
+    id: "AW-09",
+    type: "AWARD",
+    title: "Technology for Education Ideathon",
+    org: "IEEE Bangalore",
+    date: "Earlier",
+    summary: "MARGDARSHAK pitched as an ed-tech solution at IEEE Bangalore's ideathon.",
+    stack: [],
+    result: "3rd Rank",
+    logo: "/images/logos/ieee.png",
+  },
+];
+
+export const CERTIFICATIONS: CaseFile[] = [
+  {
+    id: "CR-01",
+    type: "AWARD",
+    title: "J.P. Morgan Investment Banking Job Simulation",
+    org: "Forage",
+    date: "Dec 2025",
+    summary: "DCF valuation, comparable company analysis, and investment deck preparation.",
+    stack: ["DCF Valuation", "Comparable Multiples"],
+    logo: "/images/wins/jpmorgan.png",
+  },
+  {
+    id: "CR-02",
+    type: "AWARD",
+    title: "IOQM Qualified",
+    org: "Indian Olympiad Qualifier in Mathematics",
+    date: "Earlier",
+    summary: "Qualified for the Indian Olympiad Qualifier in Mathematics.",
+    stack: [],
+  },
+  {
+    id: "CR-03",
+    type: "AWARD",
+    title: "SASMO Gold Medalist",
+    org: "Singapore and Asian Schools Math Olympiad",
+    date: "Grade 6",
+    summary: "Gold medal at the Singapore and Asian Schools Math Olympiad.",
+    stack: [],
+  },
+];
+
+export const ALL_CASES: CaseFile[] = [...FEATURED, ...HACKATHONS, ...PAPERS, ...AWARDS, ...CERTIFICATIONS];

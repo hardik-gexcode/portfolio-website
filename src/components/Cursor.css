@@ -1,0 +1,40 @@
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-rim);
+  box-shadow: 0 0 24px 4px rgba(175, 131, 255, 0.55);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out),
+    background 0.3s ease, opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-dot.cursor--big {
+  width: 64px;
+  height: 64px;
+  background: #e6c3ff;
+  box-shadow: 0 0 36px 8px rgba(175, 131, 255, 0.65);
+}
+
+@media (pointer: coarse) {
+  .cursor-dot {
+    display: none;
+  }
+}
+
+/* Hide the native cursor only on devices with a fine pointer, so the
+   custom cursor fully replaces it without a doubled-up look. */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role="button"], input, textarea {
+    cursor: none;
+  }
+}

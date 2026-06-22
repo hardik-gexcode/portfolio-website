@@ -1,0 +1,39 @@
+.pf-section {
+  padding: 100px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: relative;
+}
+
+.pf-section__header {
+  max-width: 640px;
+  margin-bottom: 50px;
+}
+
+.pf-section__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--text);
+  margin-top: 10px;
+  letter-spacing: -0.01em;
+}
+
+.pf-section__desc {
+  margin-top: 14px;
+  color: var(--text-dim);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.pf-section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 600px) {
+  .pf-section {
+    padding: 70px 0;
+  }
+}

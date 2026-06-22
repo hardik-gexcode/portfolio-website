@@ -1,0 +1,197 @@
+.casecard {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  border-top: 2px solid var(--accent, var(--text));
+  overflow: hidden;
+}
+
+.casecard__watermark {
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  opacity: 0.06;
+  filter: grayscale(1) brightness(3);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s ease, transform 0.4s var(--ease-out);
+}
+
+.casecard:hover .casecard__watermark {
+  opacity: 0.1;
+  transform: scale(1.06);
+}
+
+.casecard__head,
+.casecard__logo,
+.casecard__title,
+.casecard__codename,
+.casecard__org,
+.casecard__summary,
+.casecard__result,
+.casecard__stack,
+.casecard__link,
+.casecard__index {
+  position: relative;
+  z-index: 1;
+}
+
+.casecard:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(194, 164, 255, 0.25);
+}
+
+.casecard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.casecard__type {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border: 1px solid var(--accent, var(--text));
+  color: var(--accent, var(--text));
+}
+
+.casecard__logo {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+}
+
+.casecard__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.casecard__seal {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent, var(--text-dim));
+  background: radial-gradient(circle at 30% 30%, rgba(194, 164, 255, 0.12), transparent 70%);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--accent, var(--text-dim));
+}
+
+.casecard__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.casecard__codename {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.casecard__org {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+
+.casecard__summary {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+  flex-grow: 1;
+}
+
+.casecard__result {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.casecard__result .mono-label {
+  color: var(--accent, var(--accent));
+}
+
+.casecard__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.casecard__tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  background: var(--bg-soft);
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+}
+
+.casecard__link {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text);
+  align-self: flex-start;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 2px;
+}
+.casecard__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.casecard__link--soon {
+  color: var(--text-faint);
+  border-bottom: 1px dashed var(--text-faint);
+  cursor: default;
+}
+.casecard__link--soon:hover {
+  color: var(--text-faint);
+  border-color: var(--text-faint);
+}
+
+.casecard__index {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--line-strong);
+}
+
+.casecard__ref {
+  font-size: 0.66rem;
+}

@@ -1,0 +1,64 @@
+.rail {
+  position: fixed;
+  left: var(--gutter);
+  bottom: 0;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 60px;
+  padding-bottom: 40px;
+  pointer-events: none;
+}
+
+.rail__icons {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  pointer-events: auto;
+}
+
+.rail__icons a {
+  color: var(--text);
+  font-size: 1.5rem;
+  transition: color 0.25s, transform 0.25s var(--ease-out);
+  display: flex;
+}
+
+.rail__icons a:hover {
+  color: var(--accent);
+  transform: translateY(-2px) scale(1.1);
+}
+
+.rail__resume {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  transition: color 0.25s;
+}
+
+.rail__resume:hover {
+  color: var(--accent);
+}
+
+.rail__resume svg {
+  writing-mode: horizontal-tb;
+  font-size: 1rem;
+}
+
+@media (max-width: 880px) {
+  .rail {
+    display: none;
+  }
+}
